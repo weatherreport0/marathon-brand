@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MΛRΛTHON Брендбук</title>
+<style>
+  @font-face { font-family: 'PlayfairDisplay'; src: url('fonts/PlayfairDisplay.ttf'); font-weight: 400 900; }
+  @font-face { font-family: 'Montserrat'; src: url('fonts/Montserrat.ttf'); font-weight: 100 900; }
+  @font-face { font-family: 'JetBrainsMono'; src: url('fonts/JetBrainsMono.ttf'); font-weight: 100 800; }
+  @font-face { font-family: 'Tektur'; src: url('fonts/Tektur.ttf'); font-weight: 400 900; }
+
+  :root {
+    --void: #121317; --panel: #1A1B20; --line: #2C2D33;
+    --marble: #ECE8DF; --dim: #8E8F94;
+    --lime: #C4F01A; --terracotta: #D2602A;
+    --serif: 'PlayfairDisplay', serif; --wide: 'Montserrat', sans-serif;
+    --mono: 'JetBrainsMono', monospace; --brand: 'Tektur', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--void); color: var(--marble); }
+  body { font-family: var(--mono); font-size: 14px; line-height: 1.6; }
+  body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 2px, transparent 2px 4px); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  img { display: block; max-width: 100%; }
+  code { font-family: var(--mono); color: var(--lime); }
+
+  /* элементы бренда */
+  .chip { display: inline-flex; align-items: stretch; height: 40px; }
+  .chip b { background: var(--void); color: var(--lime); font-family: var(--brand); font-weight: 800; font-size: 20px; padding: 0 14px; display: flex; align-items: center; letter-spacing: .02em; }
+  .chip i { font-style: normal; background: var(--marble); color: var(--void); font-size: 16px; padding: 0 12px; display: flex; align-items: center; }
+  .chip.terra b { background: var(--terracotta); color: var(--void); }
+  .sticker { display: inline-block; font-size: 15px; letter-spacing: .1em; padding: 9px 14px; background: var(--void); color: var(--lime); }
+  .sticker.light { background: var(--marble); color: var(--void); }
+  .reg { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; position: relative; padding-left: 4px; }
+  .reg::before { content: ''; width: 44px; height: 1.5px; background: currentColor; }
+  .reg::after { content: ''; position: absolute; left: 25px; top: 50%; width: 1.5px; height: 44px; margin-top: -22px; background: currentColor; }
+  .reg span { width: 7px; height: 7px; background: currentColor; }
+  .title { font-family: var(--serif); font-weight: 500; text-transform: uppercase; line-height: .98; margin: 0; letter-spacing: -.005em; }
+  .label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  .ico { width: 24px; height: 24px; fill: currentColor; shape-rendering: crispEdges; vertical-align: middle; }
+
+  /* обложка */
+  .cover { background: var(--lime); color: var(--void); position: relative; overflow: hidden; }
+  .cover .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding-top: 48px; padding-bottom: 48px; }
+  .cover .poster { box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  .cover h1 { font-family: var(--brand); font-weight: 800; font-size: clamp(34px, 5vw, 58px); line-height: 1; margin: 18px 0 16px; letter-spacing: .02em; }
+  .cover p { max-width: 44ch; font-size: 15px; }
+  .cover .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+
+  /* разделы */
+  section { padding: 80px 0 50px; border-top: 1px solid var(--line); }
+  .head { display: grid; grid-template-columns: 120px 1fr; gap: 24px; margin-bottom: 34px; }
+  .head .num { font-family: var(--brand); font-weight: 800; color: var(--lime); font-size: 22px; padding-top: 8px; }
+  .head .title { font-size: clamp(34px, 5vw, 58px); margin-bottom: 14px; }
+  .head p { color: var(--dim); max-width: 68ch; margin: 0 0 8px; font-size: 15px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border-radius: 6px; padding: 22px; }
+  .card h3 { font-family: var(--wide); font-weight: 800; text-transform: uppercase; font-size: 16px; margin: 0 0 10px; color: var(--lime); }
+  .card p { margin: 0; color: var(--dim); }
+  .note { color: var(--dim); font-size: 12.5px; margin-top: 10px; }
+  .box { border-radius: 6px; padding: 30px; display: flex; align-items: center; justify-content: center; }
+  .on-lime { background: var(--lime); } .on-void { background: var(--panel); } .on-marble { background: var(--marble); } .on-terra { background: var(--terracotta); }
+  ul.rules { list-style: none; padding: 0; margin: 0; }
+  ul.rules li { padding: 8px 0 8px 24px; position: relative; border-bottom: 1px solid var(--line); }
+  ul.rules li::before { content: '▸'; position: absolute; left: 0; color: var(--lime); }
+  ul.rules.no li::before { content: '✕'; color: var(--terracotta); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 400; color: var(--dim); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  td code { white-space: nowrap; }
+  .sw { border-radius: 6px; overflow: hidden; background: var(--panel); }
+  .sw div { height: 110px; display: flex; align-items: flex-end; padding: 12px; font-family: var(--wide); font-weight: 800; text-transform: uppercase; }
+  .sw p { margin: 0; padding: 10px 12px 12px; font-size: 12.5px; color: var(--dim); }
+  .sw p b { color: var(--marble); font-weight: 400; display: block; }
+  .bar { display: flex; height: 40px; border-radius: 4px; overflow: hidden; margin-top: 20px; }
+  .type-row { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .type-row .lbl { color: var(--dim); font-size: 12px; }
+  .sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .sheets figure { margin: 0; }
+  .sheets figcaption { margin-top: 10px; font-size: 13px; color: var(--dim); }
+  .sheets figcaption b { color: var(--lime); font-family: var(--brand); font-weight: 800; font-size: 15px; display: block; letter-spacing: .02em; }
+  pre { white-space: pre-wrap; background: var(--panel); border-radius: 6px; padding: 18px; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; margin: 0 0 16px; color: var(--marble); overflow-x: auto; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+  .icons div { background: var(--panel); border-radius: 4px; padding: 12px 6px 8px; text-align: center; color: var(--lime); }
+  .icons span { display: block; margin-top: 6px; font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+  footer { padding: 30px 0 50px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 760px) {
+    .cover .wrap { grid-template-columns: 1fr; }
+    .head, .type-row { grid-template-columns: 1fr; gap: 6px; }
+    .wrap { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== ОБЛОЖКА ===================== -->
+<header class="cover">
+  <div class="wrap">
+    <div>
+      <span class="chip"><b>BRANDBOOK</b><i>v2.0</i></span>
+      <h1>MΛRΛTHON<br>PROJECT</h1>
+      <p>Визуальная система команды: кислотный постер в духе интерфейса Marathon, гонец с греческой вазы, мониторный шум и надписи-намёки.</p>
+      <div class="row">
+        <span class="sticker">UPLINK [OK]</span>
+        <span class="sticker light">KM 00.0/42.195</span>
+      </div>
+      <div style="margin-top:26px" class="reg"><span></span>SYS SCAN [YES]..</div>
+    </div>
+    <img class="poster" src="../05%20Картинки/Ключевой%20постер/poster.png" alt="Постер MΛRΛTHON PROJECT">
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== 01 НАПРАВЛЕНИЕ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="head"><div class="num">01</div><div>
+      <h2 class="title">Направление</h2>
+      <p>Четыре слоя, из которых собирается любая наша картинка.</p>
+    </div></div>
+    <div class="grid4">
+      <div class="card"><h3>Кислотный постер</h3><p>Лаймовый фон, огромные обрезанные буквы логотипа, наклейки, повёрнутый текст. Смело и громко, как промо Marathon.</p></div>
+      <div class="card"><h3>Гонец с вазы</h3><p>Чёрнофигурный воин в коринфском шлеме. Процарапанные линии — прорези, сквозь них виден фон.</p></div>
+      <div class="card"><h3>Мониторный шум</h3><p>Сканлайны, зерно и лёгкое затемнение краёв поверх всего. Картинка выглядит как экран, а не как файл.</p></div>
+      <div class="card"><h3>Надписи-намёки</h3><p>Коды и статусы языком игры. Они не объясняют картинку, а прячут правду о проекте.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 ЛОГОТИП ===================== -->
+<section>
+  <div class="wrap">
+    <div class="head"><div class="num">02</div><div>
+      <h2 class="title">Логотип</h2>
+      <p>Угловатые буквы, вместо «А» — греческая Λ, всегда акцентным цветом. На постерах логотип можно увеличивать и обрезать краем листа: «MΛRΛ» читается и так.</p>
+    </div></div>
+    <div class="grid2">
+      <div><div class="box on-void"><img src="svg/logo.svg" alt="" style="width:100%;max-width:520px"></div><p class="note">svg/logo.svg — на тёмном, Λ лаймом</p></div>
+      <div><div class="box on-lime" style="padding:0;overflow:hidden"><img src="../05%20Картинки/Ключевой%20постер/poster.png" alt="" style="width:100%;height:200px;object-fit:cover;object-position:0 80%"></div><p class="note">Обрезанный крупный логотип на лайме: тёмные буквы, Λ терракотой</p></div>
+    </div>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card"><ul class="rules">
+        <li>Λ всегда другого цвета, чем остальные буквы</li>
+        <li>На лайме: буквы обсидиан, Λ терракота</li>
+        <li>Подпись PROJECT — шрифтом Tektur рядом, не вплотную</li>
+      </ul></div>
+      <div class="card"><ul class="rules no">
+        <li>Лайм на светлом фоне</li>
+        <li>Растягивать, наклонять, добавлять тени и обводки</li>
+        <li>Набирать логотип шрифтом вместо файла</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 ГОНЕЦ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="head"><div class="num">03</div><div>
+      <h2 class="title">Гонец</h2>
+      <p>Главный герой бренда. Нарисован в ChatGPT в стиле чёрнофигурной вазы и переведён в вектор: <code>svg/runner.svg</code>. Белые линии рисунка стали прорезями, поэтому на любом фоне они сами окрашиваются в цвет фона.</p>
+    </div></div>
+    <div class="grid4">
+      <div class="box on-lime" style="height:300px"><img src="svg/runner.svg" alt="" style="height:260px"></div>
+      <div class="box on-terra" style="height:300px"><img src="svg/runner.svg" alt="" style="height:260px"></div>
+      <div class="box on-void" style="height:300px;padding:0;overflow:hidden"><img src="../05%20Картинки/Аватарка%20беседы/avatar.png" alt="Аватарка" style="width:100%;height:100%;object-fit:cover"></div>
+    </div>
+    <p class="note">Справа — аватарка беседы: 05 Картинки/Аватарка беседы/avatar.png, 1024×1024, всё важное внутри круга.</p>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card"><ul class="rules">
+        <li>Гонец всегда чёрный, бежит вправо</li>
+        <li>Фон под ним — лайм или терракота</li>
+        <li>Можно крупно обрезать краем листа или панелью</li>
+      </ul></div>
+      <div class="card"><ul class="rules no">
+        <li>Перекрашивать, отражать, растягивать</li>
+        <li>Ставить на тёмный фон: силуэт пропадает</li>
+        <li>Подписывать («Фидиппид», «гонец»): он узнаётся сам</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 ЦВЕТ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="head"><div class="num">04</div><div>
+      <h2 class="title">Цвет</h2>
+      <p>Лайм — главный цвет: им залиты постеры и листы. Тёмный — для панелей с текстом. Терракота — греческий акцент и всё, что связано со сроками.</p>
+    </div></div>
+    <div class="grid4" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+      <div class="sw"><div style="background:#C4F01A;color:#121317">Лайм</div><p><b>#C4F01A</b>Фон постеров и листов</p></div>
+      <div class="sw"><div style="background:#121317;border:1px solid var(--line)">Обсидиан</div><p><b>#121317</b>Панели, гонец, буквы</p></div>
+      <div class="sw"><div style="background:#1A1B20">Панель</div><p><b>#1A1B20</b>Вторые панели</p></div>
+      <div class="sw"><div style="background:#ECE8DF;color:#121317">Мрамор</div><p><b>#ECE8DF</b>Текст, светлые плашки</p></div>
+      <div class="sw"><div style="background:#8E8F94;color:#121317">Пепел</div><p><b>#8E8F94</b>Подписи, ярлыки</p></div>
+      <div class="sw"><div style="background:#D2602A;color:#121317">Терракота</div><p><b>#D2602A</b>Λ, сроки, риск</p></div>
+    </div>
+    <div class="bar">
+      <div style="width:45%;background:#C4F01A"></div><div style="width:33%;background:#121317;border:1px solid var(--line)"></div>
+      <div style="width:10%;background:#ECE8DF"></div><div style="width:7%;background:#D2602A"></div><div style="width:5%;background:#8E8F94"></div>
+    </div>
+    <p class="note">Примерные пропорции на листе: лайм 45 / обсидиан 33 / мрамор 10 / терракота 7 / пепел 5</p>
+  </div>
+</section>
+
+<!-- ===================== 05 ШРИФТЫ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="head"><div class="num">05</div><div>
+      <h2 class="title">Шрифты</h2>
+      <p>Четыре роли, как в игре. Все бесплатные, с кириллицей, лежат в <code>fonts/</code>.</p>
+    </div></div>
+    <div class="type-row"><div class="lbl">Tektur 800<br>бренд и тип листа</div><div style="font-family:var(--brand);font-weight:800;font-size:34px;color:var(--lime)">CONTRACT · MΛRΛTHON PROJECT</div></div>
+    <div class="type-row"><div class="lbl">Playfair Display 500<br>заголовки</div><div class="title" style="font-size:48px">Собрать маршрутную сеть</div></div>
+    <div class="type-row"><div class="lbl">Montserrat 800<br>кнопки</div><div style="font-family:var(--wide);font-weight:800;font-size:26px;text-transform:uppercase">Принять контракт</div></div>
+    <div class="type-row"><div class="lbl">JetBrains Mono<br>текст, коды, греческий</div><div style="font-size:17px">Выгрузить все маршруты и остановки.<br><span style="color:var(--dim)">ROUTE PATHS 286 [MAPPED] · ΔΡΟΜΟΣ</span></div></div>
+  </div>
+</section>
+
+<!-- ===================== 06 НАДПИСИ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="head"><div class="num">06</div><div>
+      <h2 class="title">Надписи</h2>
+      <p>Служебные надписи — по-английски, языком интерфейса Marathon, и всегда косвенно: код или статус, за которым спрятана правда о проекте. Сам смысл листа (заголовок и текст) — по-русски. Цифры только настоящие.</p>
+    </div></div>
+    <table>
+      <tr><th>Надпись</th><th>Что спрятано</th></tr>
+      <tr><td><code>VLG×OKA</code>, схема рек</td><td>Слияние Волги и Оки — Нижний Новгород, без названия</td></tr>
+      <tr><td><code>SRC-ID N56.3269.E44.0059</code> · <code>52</code></td><td>Координаты Нижнего и код региона</td></tr>
+      <tr><td><code>NODE 4011 · EDGE 286</code></td><td>Остановки и маршруты из разведки данных, как вершины и рёбра графа</td></tr>
+      <tr><td><code>MSG→ATHENS [UNSENT]</code></td><td>Весть Фидиппида в Афины = наш запрос в министерство. Дальше <code>[SENT]</code>, <code>[RECEIVED]</code></td></tr>
+      <tr><td><code>KM 04.2/42.195</code></td><td>Прогресс проекта. Финиш — защита</td></tr>
+      <tr><td><code>PACE --:-- /KM</code></td><td>Темп команды. Прочерки — забег ещё не начат</td></tr>
+      <tr><td><code>UPLINK [OK]</code> · <code>CREW [RETAINED]</code></td><td>Связь с командой есть, команда в сборе</td></tr>
+      <tr><td><code>ΔΡΟΜΟΣ</code></td><td>По-гречески и «бег», и «дорога, маршрут»</td></tr>
+      <tr><td><code>ΝΕΝΙΚΗΚΑΜΕΝ</code></td><td>«Мы победили» — только для финиша</td></tr>
+    </table>
+    <h3 style="font-family:var(--wide);font-weight:800;text-transform:uppercase;margin:36px 0 12px;font-size:16px">Термины игры</h3>
+    <div class="grid4">
+      <div class="card"><h3>Runner · Crew</h3><p>Участник и команда</p></div>
+      <div class="card"><h3>Contract</h3><p>Задача. Priority contract — важная задача этапа</p></div>
+      <div class="card"><h3>Shell</h3><p>Роль: COURIER, CARTOGRAPHER, ENGINEER, ANALYST</p></div>
+      <div class="card"><h3>Vault · Codex</h3><p>Папка с данными и разборы алгоритмов</p></div>
+      <div class="card"><h3>Faction</h3><p>Партнёры и источники: VEGA, MINTRANS</p></div>
+      <div class="card"><h3>Exfiltrated</h3><p>Этап сдан, километры начислены</p></div>
+    </div>
+    <p class="note">Полный словарь: «Словарь надписей.md» в папке бренда</p>
+  </div>
+</section>
+
+<!-- ===================== 07 ЭЛЕМЕНТЫ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="head"><div class="num">07</div><div>
+      <h2 class="title">Элементы</h2>
+      <p>Детали, из которых собираются листы. Плашки и надписи стоят по краям, центр занимают гонец или панель с текстом.</p>
+    </div></div>
+    <div class="grid2">
+      <div class="card" style="background:var(--lime);color:var(--void)">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <span class="chip"><b>CONTRACT</b><i>C-01</i></span>
+          <span class="chip terra"><b>CHECKPOINT</b><i>Δ-01</i></span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <span class="sticker">UPLINK [OK]</span><span class="sticker light">KM 04.2/42.195</span>
+        </div>
+        <div class="reg" style="margin-top:24px"><span></span>SYS SCAN [YES]..</div>
+        <p class="note" style="color:#3a4a05">Плашка типа листа с кодом, наклейки-статусы, метка-прицел</p>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <img src="../05%20Картинки/Ключевой%20постер/poster.png" alt="" style="width:100%;height:100%;object-fit:cover;object-position:4% 9%;aspect-ratio:1.4">
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card">
+        <h3>Схема города</h3>
+        <p>Настоящие данные OpenStreetMap: Волга и Ока, улицы, мосты через реки, трамвайные пути. Собирается скриптом <code>key/nn_map.py</code>, можно взять любой район и масштаб.</p>
+      </div>
+      <div class="card">
+        <h3>Мониторный шум</h3>
+        <p>Сканлайны через 4 px, зерно и виньетка — последним слоем на любой картинке. В шаблонах включается сам.</p>
+      </div>
+    </div>
+    <h3 style="font-family:var(--wide);font-weight:800;text-transform:uppercase;margin:36px 0 12px;font-size:16px">Пиксельные иконки</h3>
+    <div class="icons">
+      <div><svg class="ico"><use href="svg/icons.svg#route"/></svg><span>route</span></div>
+      <div><svg class="ico"><use href="svg/icons.svg#stop"/></svg><span>stop</span></div>
+      <div><svg class="ico"><use href="svg/icons.svg#tram"/></svg><span>tram</span></div>
+      <div><svg class="ico"><use href="svg/icons.svg#bus"/></svg><span>bus</span></div>
+      <div><svg class="ico"><use href="svg/icons.svg#letter"/></svg><span>letter</span></div>
+      <div><svg class="ico"><use href="svg/icons.svg#clock"/></svg><span>clock</span></div>
+      <div><svg class="ico"><use href="svg/icons.svg#agent"/></svg><span>agent</span></div>
+      <div><svg class="ico"><use href="svg/icons.svg#graph"/></svg><span>graph</span></div>
+      <div><svg class="ico"><use href="svg/icons.svg#table"/></svg><span>table</span></div>
+      <div><svg class="ico"><use href="svg/icons.svg#chat"/></svg><span>chat</span></div>
+      <div><svg class="ico"><use href="svg/icons.svg#check"/></svg><span>check</span></div>
+      <div><svg class="ico"><use href="svg/icons.svg#flag"/></svg><span>flag</span></div>
+      <div style="color:var(--terracotta)"><svg class="ico"><use href="svg/icons.svg#warning"/></svg><span>warning</span></div>
+      <div style="color:var(--terracotta)"><svg class="ico"><use href="svg/icons.svg#helmet"/></svg><span>helmet</span></div>
+    </div>
+    <p class="note">Имя иконки пишется в поле fields листа. Все 20 иконок: svg/icons/</p>
+  </div>
+</section>
+
+<!-- ===================== 08 ЛИСТЫ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="head"><div class="num">08</div><div>
+      <h2 class="title">Листы</h2>
+      <p>Четыре типа листов для чата, 1080×1350. За каждый закрытый контракт команда получает километры; на защите счётчик доходит до 42.195.</p>
+    </div></div>
+    <div class="sheets">
+      <figure><img src="../05%20Картинки/Шаблоны%20листов/tx01_start.png" alt=""><figcaption><b>TRANSMISSION</b>Объявление, новость, правила</figcaption></figure>
+      <figure><img src="../05%20Картинки/Шаблоны%20листов/c01_routes.png" alt=""><figcaption><b>CONTRACT</b>Задача: кто, что, к какому сроку, сколько KM</figcaption></figure>
+      <figure><img src="../05%20Картинки/Шаблоны%20листов/d01_request.png" alt=""><figcaption><b>CHECKPOINT</b>Срок, к которому что-то должно быть готово</figcaption></figure>
+      <figure><img src="../05%20Картинки/Шаблоны%20листов/x01_routes.png" alt=""><figcaption><b>EXFILTRATED</b>Этап сдан: итоги и прибавка KM</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 НОВЫЙ ЛИСТ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="head"><div class="num">09</div><div>
+      <h2 class="title">Новый лист</h2>
+      <p>Проще всего — написать мне в чат тип листа, заголовок, текст и строки. Или самому заполнить файл в <code>templates/sheets/</code> и запустить сборку.</p>
+    </div></div>
+<pre>{
+  "type": "contract",
+  "code": "C-02",
+  "title": "Разобрать алгоритм Дейкстры",
+  "text": "Каждый решает пример из 5 остановок на бумаге и присылает фото в чат.",
+  "fields": [
+    ["graph", "SHELL", "ALL"],
+    ["clock", "DEADLINE", "четверг, 20:00"],
+    ["route", "REWARD", "+2.1 KM"]
+  ],
+  "button": "Принять контракт",
+  "km": 4.2
+}</pre>
+<pre>python templates/make_sheets.py c02_dijkstra     # один лист → 05 Картинки/Шаблоны листов/c02_dijkstra.png</pre>
+    <p class="note">Типы: transmission, contract, checkpoint, exfiltrated. Переносы строк и размер заголовка подбираются сами.</p>
+    <h3 style="font-family:var(--wide);font-weight:800;text-transform:uppercase;margin:30px 0 12px;font-size:16px">Прогресс текстом — прямо в сообщение</h3>
+<pre>KM 04.2 / 42.195  [███░░░░░░░░░░░░░░░░░░░░░░░░░░░] 10%</pre>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <img src="svg/logo.svg" alt="MΛRΛTHON" style="width:220px">
+  <span style="color:var(--terracotta);letter-spacing:.4em">ΔΡΟΜΟΣ</span>
+  <span class="label">Brandbook v2.0</span>
+</footer>
+
+</body>
+</html>

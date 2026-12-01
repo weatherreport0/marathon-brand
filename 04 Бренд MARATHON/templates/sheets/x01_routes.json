@@ -1,0 +1,14 @@
+{
+  "type": "exfiltrated",
+  "code": "C-01",
+  "title": "Маршрутная сеть собрана",
+  "subtitle": "Отрезок 01 | Маршрутная сеть",
+  "text": "Контракт закрыт. Данные лежат в VAULT.",
+  "fields": [
+    ["route", "ROUTE PATHS", "286 [MAPPED]"],
+    ["stop", "STOPS", "4,011 [INDEXED]"],
+    ["warning", "NO STOPS", "28 [FLAGGED]"]
+  ],
+  "km": 4.2,
+  "gain": 4.2
+}

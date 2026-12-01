@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Аватарка беседы (черновик): бегун-пиктограмма в стиле чёрнофигурной вазы.
+       Силуэт позже можно заменить на векторизованный рисунок из ChatGPT -->
+  <defs>
+    <clipPath id="disc"><circle cx="512" cy="512" r="400"/></clipPath>
+    <!-- звено меандра 40x40, повторяется по кругу -->
+    <pattern id="meander" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M2,38 V2 H34 V30 H14 V14 H24 V22" fill="none" stroke="#D2602A" stroke-width="5" stroke-linecap="square"/>
+    </pattern>
+  </defs>
+
+  <rect width="1024" height="1024" fill="#121317"/>
+
+  <!-- кольцо меандра -->
+  <circle cx="512" cy="512" r="458" fill="none" stroke="url(#meander)" stroke-width="40"/>
+  <circle cx="512" cy="512" r="481" fill="none" stroke="#D2602A" stroke-width="4"/>
+  <circle cx="512" cy="512" r="435" fill="none" stroke="#D2602A" stroke-width="4"/>
+
+  <!-- терракотовый диск -->
+  <circle cx="512" cy="512" r="400" fill="#D2602A"/>
+
+  <g clip-path="url(#disc)">
+    <!-- земля и линия маршрута с остановками -->
+    <rect x="100" y="742" width="830" height="300" fill="#121317"/>
+    <path d="M110,742 H340 L400,700 H640 L700,742 H930" fill="none" stroke="#C4F01A" stroke-width="14" stroke-linejoin="round"/>
+    <g fill="#121317" stroke="#C4F01A" stroke-width="10">
+      <circle cx="250" cy="742" r="18"/>
+      <circle cx="520" cy="700" r="18"/>
+      <circle cx="790" cy="742" r="18"/>
+    </g>
+
+    <!-- бегун: чёрная фигура, как на вазе -->
+    <g stroke="#121317" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M560,332 L500,500"/>                 <!-- корпус -->
+      <path d="M548,370 L628,420 L680,370"/>        <!-- рука вперёд -->
+      <path d="M540,378 L456,430 L404,398"/>        <!-- рука назад -->
+      <path d="M500,500 L606,560 L590,668 L630,672"/> <!-- нога вперёд -->
+      <path d="M500,500 L440,600 L340,612 L322,580"/> <!-- нога назад -->
+    </g>
+    <circle cx="596" cy="262" r="50" fill="#121317"/>
+  </g>
+
+  <!-- маркировка на «земле» -->
+  <g font-family="JetBrainsMono" font-size="30" letter-spacing="3" text-anchor="middle">
+    <text x="512" y="826" fill="#ECE8DF" font-weight="800" font-family="JetBrainsMono">ΛΘ-490</text>
+    <text x="512" y="870" fill="#C4F01A">KM 42.195</text>
+  </g>
+</svg>

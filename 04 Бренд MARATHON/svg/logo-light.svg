@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 930 140" width="930" height="140">
+  <!-- MΛRΛTHON: версия для светлого фона. Λ — терракота, остальные буквы — обсидиан -->
+  <g fill="#121317" fill-rule="evenodd">
+    <path d="M0,100 V0 H24 L60,52 L96,0 H120 V100 H100 V34 L66,82 H54 L20,34 V100 Z"/>
+    <path transform="translate(248,0)" d="M0,100 V0 H72 L92,20 V44 L76,58 L94,100 H72 L56,62 H20 V100 Z M20,20 H64 L72,28 V36 L64,44 H20 Z"/>
+    <path transform="translate(468,0)" d="M0,0 H96 V20 H58 V100 H38 V20 H0 Z"/>
+    <path transform="translate(578,0)" d="M0,0 H20 V40 H72 V0 H92 V100 H72 V60 H20 V100 H0 Z"/>
+    <path transform="translate(684,0)" d="M20,0 H80 L100,20 V80 L80,100 H20 L0,80 V20 Z M30,20 H70 L80,30 V70 L70,80 H30 L20,70 V30 Z"/>
+    <path transform="translate(798,0)" d="M0,100 V0 H22 L72,66 V0 H92 V100 H70 L20,34 V100 Z"/>
+  </g>
+  <g fill="#D2602A">
+    <path transform="translate(134,0)" d="M0,100 L38,0 H62 L100,100 H78 L50,24 L22,100 Z"/>
+    <path transform="translate(354,0)" d="M0,100 L38,0 H62 L100,100 H78 L50,24 L22,100 Z"/>
+  </g>
+</svg>

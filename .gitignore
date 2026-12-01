@@ -1,0 +1,7 @@
+04 Бренд MARATHON/motion/out/
+04 Бренд MARATHON/3d/_live/
+*.blend1
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
