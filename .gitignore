@@ -5,3 +5,9 @@ __pycache__/
 *.pyc
 Thumbs.db
 desktop.ini
+# 3D-промо: скачанные клипы, Mixamo, фактуры Poly Haven, кадры и мост в репозиторий не идут
+04 Бренд MARATHON/promo3d/stock/
+04 Бренд MARATHON/promo3d/mixamo/
+04 Бренд MARATHON/promo3d/tex/polyhaven/
+04 Бренд MARATHON/promo3d/out/
+04 Бренд MARATHON/promo3d/_live/

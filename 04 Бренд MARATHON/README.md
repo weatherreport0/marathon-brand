@@ -42,7 +42,8 @@ GitHub показывает HTML как код, поэтому брендбук 
 | [templates/](templates/) | Генератор информационных листов и их описания в JSON (`sheets/`) |
 | [concepts/](concepts/) | Три первых концепта стиля: A — пиксельный гонец, B — кислотный постер (выбран), C — графический реализм |
 | [3d/](3d/) | 3D-рендеры в Blender: серия из десяти устройств (алюминий, лаймовое стекло, терракота), часть — на настоящих данных проекта; живой мост к окну Blender, подложка. Подробно — в [3d/README.md](3d/README.md) |
-| [motion/](motion/) | Движок роликов на canvas, сцены тизера и шоурила, синтез звука и рендер в MP4 |
+| [motion/](motion/) | Движок роликов на canvas: тизер, шоурил, ролик о проекте и «Сводка» с синтезированными голосами, синтез звука и рендер в MP4 |
+| [promo3d/](promo3d/) | 3D-промо в Blender: остановка «Рождественская улица», переполненный ПАЗ, команда над картой города, потоки по маршрутам. Подробно — в [promo3d/README.md](promo3d/README.md) |
 | [source/](source/) | Исходники: фото амфор из The Met, спутниковый снимок, ночные огни области, картинка гонца из ChatGPT |
 | [data/](data/) | Выгрузки OpenStreetMap: вода, реки, улицы, трамвайные пути, остановки, геометрия маршрутов, канатная дорога; рельеф города (`dem_nn.npz`) |
 | [tools/](tools/) | Общие инструменты: SVG → PNG, векторизация картинки, сборка иконок, загрузка данных для третьей серии, пути к папкам с результатами |
@@ -95,6 +96,7 @@ pip install -r requirements.txt
 | Ресурсы для роликов | `python motion/prep.py` | `motion/assets/`, `motion/data.js` |
 | Звук роликов | `python motion/audio.py teaser` и `python motion/audio.py showcase` | `motion/out/` |
 | Видео | `python motion/render.py teaser` и `python motion/render.py showcase` | `06 Видео` (готовые ролики — в релизе репозитория) |
+| Ролик о проекте с голосом | `python motion/about_voice.py`, `python motion/prep_about.py`, `python motion/about_audio.py`, `python motion/render.py about` | `06 Видео` |
 
 Пути к папкам с результатами заданы в одном месте — [tools/paths.py](tools/paths.py).
 
@@ -137,6 +139,8 @@ pip install -r requirements.txt
 - `motion/teaser.js` и `motion/showcase.js` — сцены роликов. Каждый кадр рисуется по времени `t`, поэтому любой момент можно отрисовать точно.
 - `motion/prep.py` — готовит обработанные фото, геометрию города и иконки для сцен.
 - `motion/audio.py` — синтезирует саундтрек: 120 ударов в минуту, склейки сцен попадают на доли такта.
+- `motion/about.js`, `motion/about_voice.py`, `motion/prep_about.py`, `motion/about_audio.py` — ролик о проекте с голосом: сцены идут по фразам озвучки из VoiceStudio, карта и цифры берутся из расчёта модели в «08 Модель».
+- `motion/brief*.js`, `motion/brief_cast.py`, `motion/brief_voice.py`, `motion/prep_brief.py`, `motion/brief_audio.py` — «Сводка», 40 с: диспетчер и три поста докладывают о перегрузе и недозагрузе; голоса — профили VoiceStudio.
 - `motion/render.py` — снимает 600 кадров через Playwright и собирает два MP4: полное качество и облегчённую версию для чата. Флаг `--stills 1,5,9.5` снимает отдельные кадры, `--encode-only` пересобирает видео из готовых кадров.
 
 ## Откуда исходники
